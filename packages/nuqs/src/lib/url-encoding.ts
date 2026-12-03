@@ -9,6 +9,9 @@ export function renderQueryString(search: URLSearchParams): string {
     // Replace disallowed characters in keys,
     // see https://github.com/47ng/nuqs/issues/599
     const safeKey = key
+      // Encode existing % signs first, so that keys containing
+      // an escape sequence are not decoded twice:
+      .replace(/%/g, '%25')
       .replace(/#/g, '%23')
       .replace(/&/g, '%26')
       .replace(/\+/g, '%2B')
